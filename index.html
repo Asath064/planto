@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTO-NEURO // NEURAL INTERFACE v1.0</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Background 3D Canvas -->
+    <canvas id="three-canvas"></canvas>
+    
+    <!-- Webcam Feed (Mirrored) -->
+    <video id="webcam" playsinline></video>
+    <canvas id="hand-canvas"></canvas>
+    
+    <!-- HUD Interface -->
+    <div class="hud-container">
+        <!-- Top Status Bar -->
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-label">SYSTEM</span>
+                <span class="status-value" id="system-status">INITIALIZING</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">BIO LINK</span>
+                <span class="status-value" id="bio-status">OFFLINE</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">FPS</span>
+                <span class="status-value" id="fps-counter">0</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">MODE</span>
+                <span class="status-value" id="current-mode">NONE</span>
+            </div>
+        </div>
+        
+        <!-- Gesture Recognition Panel -->
+        <div class="gesture-panel">
+            <div class="panel-header">GESTURE ENGINE</div>
+            <div class="gesture-display">
+                <div class="gesture-indicator" id="left-hand">
+                    <div class="hand-label">L-HAND</div>
+                    <div class="hand-status" id="left-hand-status">---</div>
+                </div>
+                <div class="gesture-indicator" id="right-hand">
+                    <div class="hand-label">R-HAND</div>
+                    <div class="hand-status" id="right-hand-status">---</div>
+                </div>
+            </div>
+            <div class="gesture-instructions">
+                <div class="instruction-row">OPEN PALM → NAVIGATE</div>
+                <div class="instruction-row">FIST → GRAB/MOVE</div>
+                <div class="instruction-row">PINCH → CREATE</div>
+                <div class="instruction-row">2 PALMS → ROTATE</div>
+                <div class="instruction-row">2 FISTS → RESET</div>
+                <div class="instruction-row">VICTORY → FX MODE</div>
+            </div>
+        </div>
+        
+        <!-- System Log Panel -->
+        <div class="log-panel">
+            <div class="panel-header">SYSTEM LOG</div>
+            <div class="log-content" id="system-log">
+                <div class="log-entry">[INIT] System boot sequence initiated...</div>
+            </div>
+        </div>
+        
+        <!-- Identity Modules Panel -->
+        <div class="modules-panel" id="modules-panel">
+            <div class="panel-header">NEURAL MODULES</div>
+            <div class="modules-grid">
+                <div class="module-node" data-module="eee">
+                    <div class="module-icon">⚡</div>
+                    <div class="module-title">EEE CORE</div>
+                    <div class="module-status">ACTIVE</div>
+                </div>
+                <div class="module-node" data-module="iot">
+                    <div class="module-icon">🌐</div>
+                    <div class="module-title">IOT SYSTEMS</div>
+                    <div class="module-status">ONLINE</div>
+                </div>
+                <div class="module-node" data-module="automation">
+                    <div class="module-icon">⚙️</div>
+                    <div class="module-title">AUTOMATION</div>
+                    <div class="module-status">RUNNING</div>
+                </div>
+                <div class="module-node" data-module="energy">
+                    <div class="module-icon">🔋</div>
+                    <div class="module-title">ENERGY OPT</div>
+                    <div class="module-status">OPTIMIZED</div>
+                </div>
+                <div class="module-node" data-module="research">
+                    <div class="module-icon">🔬</div>
+                    <div class="module-title">RESEARCH</div>
+                    <div class="module-status">PROCESSING</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Module Detail Panel (Hidden by default) -->
+        <div class="detail-panel" id="detail-panel">
+            <div class="detail-header">
+                <span id="detail-title">MODULE DETAIL</span>
+                <button class="close-btn" id="close-detail">×</button>
+            </div>
+            <div class="detail-content" id="detail-content">
+                <!-- Dynamic content loaded here -->
+            </div>
+        </div>
+        
+        <!-- Progress Ring for Hold-to-Confirm -->
+        <div class="progress-ring-container" id="progress-ring" style="display: none;">
+            <svg class="progress-ring" viewBox="0 0 120 120">
+                <circle class="progress-ring-bg" cx="60" cy="60" r="54"/>
+                <circle class="progress-ring-fill" cx="60" cy="60" r="54" id="progress-fill"/>
+            </svg>
+            <div class="progress-text" id="progress-text">0%</div>
+        </div>
+    </div>
+    
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loading-content">
+            <div class="loading-text">INITIALIZING NEURAL INTERFACE</div>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loading-progress"></div>
+            </div>
+            <div class="loading-status" id="loading-status">Loading modules...</div>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Core System Modules -->
+    <script src="js/gesture-engine.js"></script>
+    <script src="js/3d-space.js"></script>
+    <script src="js/ui-hud.js"></script>
+    <script src="js/identity-modules.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
